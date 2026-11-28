@@ -1,6 +1,6 @@
 Add-Type -AssemblyName System.Drawing
 $root=Split-Path $PSScriptRoot
-$dir=Join-Path $root '문서/네이버-코딩가이드/20261128_학생감소와-대입/images'
+$dir=Join-Path $root '문서/네이버-코딩가이드/20261128_09개/20261128_학생감소와-대입/images'
 [void][IO.Directory]::CreateDirectory($dir)
 $fc=[Drawing.Text.PrivateFontCollection]::new();$fc.AddFontFile('C:/Windows/Fonts/NotoSansKR-VF.ttf')
 function New-Canvas($w,$h){$script:b=[Drawing.Bitmap]::new($w,$h);$script:g=[Drawing.Graphics]::FromImage($b);$g.SmoothingMode='AntiAlias';$g.TextRenderingHint='AntiAliasGridFit';$g.Clear([Drawing.ColorTranslator]::FromHtml('#F8F4EF'))}

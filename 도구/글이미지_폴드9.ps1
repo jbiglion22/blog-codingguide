@@ -1,5 +1,5 @@
 Add-Type -AssemblyName System.Drawing
-$out = Join-Path $PSScriptRoot '../문서/네이버-코딩가이드/20261128_갤럭시-Z-폴드9/images'
+$out = Join-Path $PSScriptRoot '../문서/네이버-코딩가이드/20261128_09개/20261128_갤럭시-Z-폴드9/images'
 [void][IO.Directory]::CreateDirectory($out)
 $fonts = New-Object Drawing.Text.PrivateFontCollection
 $fonts.AddFontFile('C:/Windows/Fonts/NotoSansKR-VF.ttf')
