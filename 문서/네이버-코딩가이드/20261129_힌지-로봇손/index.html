@@ -1,0 +1,109 @@
+<meta charset="utf-8">
+<!--
+[발행 메모] 네이버 코딩가이드
+제목: 폴더블폰 힌지 기술이 로봇 손에? 닮은 점과 다른 점
+카테고리: 컴퓨터·IT
+검색 설명: 삼성 휴머노이드의 손에 갤럭시 폴더블폰 힌지를 만들며 쌓은 기술이 적용됐다는 말은 무슨 뜻일까요? 힌지가 하는 일, 작은 관절 각도 차이가 손끝에서 커지는 이유, 로봇 손의 모터 위치, 폰 힌지와 로봇 관절의 차이를 쉽게 풀었습니다.
+태그(30개): #폴더블힌지 #힌지기술 #폴더블폰힌지 #갤럭시힌지 #아머플렉스힌지 #물방울힌지 #갤럭시Z폴드 #갤럭시Z폴드7 #폴더블폰 #접는폰 #삼성휴머노이드 #휴머노이드 #휴머노이드로봇 #로봇손 #삼성로봇 #CES2027 #삼성CES #로봇관절 #액추에이터 #로봇모터 #텐던구동 #로봇구동방식 #로봇핸드 #정밀가공 #정밀조립 #제조로봇 #AI자율공장 #피지컬AI #로봇기술 #IT상식
+글자 수: 본문 공백 제외 2353자 / 공백 포함 3063자
+작성일: 2026.11.29
+계기: 2026.11.29 보도 「삼성전자, CES 2027에서 휴머노이드 첫 공개, 폴더블폰 초정밀 기술을 로봇 손에」.
+
+[근거]
+- 연합뉴스 2026.11.29(사용자가 본문 전문을 붙여 줌) https://www.yna.co.kr/view/AKR20261129018800003 : 2027년 1월 라스베이거스 CES 2027에서 첫 공개, 11.26 이사회 점검 뒤 확정, 폴더블 힌지를 양산하며 쌓은 초정밀 가공·조립 기술을 로봇 손에 적용, 손가락 관절마다 구동부 직접 연결, 손안에서 물체를 돌리거나 고쳐 쥐기, 제조 현장 우선 투입 구상, 2030년 AI 자율공장 계획(올해 초 발표), 사양·성능·명칭 미공개. '업계에 따르면' 보도.
+  · 같은 취지 보도: 아주경제 https://www.ajunews.com/view/20261129102450233 , 허프포스트코리아 https://www.huffingtonpost.kr/article/262493
+- 삼성전자 뉴스룸(국내) 「갤럭시 Z 폴드7 공개」 2025.7.9, 원문 확인: 아머 플렉스힌지를 새로 적용해 외부 충격을 보다 균일하게 분산, 슬림한 디자인과 내구성, 힌지를 보호하는 프레임에 강화 아머 알루미늄.
+  https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-z-%ED%8F%B4%EB%93%9C7-%EA%B3%B5%EA%B0%9C
+- 삼성 미국 뉴스룸 「The Breakthroughs Powering Samsung's Thinnest, Most Refined Foldables」, 원문 확인: 3세대 아머 플렉스힌지는 전작보다 27% 얇고 43% 가벼움, 핵심 회전·지지 부품을 얇게 하면서 강도 유지, 새 합금 부품의 항복 강도 14% 넘게 향상, 지지 기능과 회전 기능 분리, 더 넓게 열리는 윙 플레이트로 더 평평한 화면, UTG 50% 두꺼워져 주름이 덜 보임.
+  https://news.samsung.com/us/the-breakthroughs-powering-samsungs-thinnest-most-refined-foldables/
+- 물방울(워터드롭) 접힘의 뜻: 일반적인 설명(접히는 곳이 본체 안쪽에서 둥글게 휘어 양면이 가깝게 맞닿음). 전자신문 2023 보도(검색 요약으로 확인, 원문 미열람) https://m.etnews.com/20230113000171
+- 로봇 손 모터 위치: arXiv 2603.12120 「CRAFT: A Tendon-Driven Hand」 관련 연구 항목, 원문 확인: 직접 구동 손은 단순하고 튼튼하지만 모터를 손가락·손바닥에 넣으면 사람 손보다 두껍고 커짐, 텐던으로 모터를 아래팔로 옮겨 사람 손 크기를 맞춤. https://arxiv.org/html/2603.12120
+  · 텐던의 단점(마찰·늘어남·장력 조정)은 연구 리뷰의 검색 요약 수준이라 본문은 '알려져 있습니다'.
+- 손끝 위치 차이는 직접 계산(가정, 부품 사이 틈의 크기가 아님, 카드 두께 0.76mm는 ID-1 규격의 일반 값): 마디 길이 4.5·2.5·2cm(합 9cm), 곧게 편 손가락, 관절마다 같은 방향 1도. 첫 관절만: 90mm×sin1°≈1.57mm. 세 관절: (90+45+20)mm×sin1°≈2.71mm. 둘째 관절의 아래 길이 25+20=45mm, 셋째 20mm.
+- 쓰지 않은 것: 모터 수(한 손 20개, 업계발 보도), HR·HE 모델명과 수치(AI 작성 표시 매체), 부품 협력사 이름.
+- 주의: 기사의 '손가락 관절마다 구동부 직접 연결'만으로는 모터 위치·감속기 유무를 알 수 없어 본문에서 구동 방식을 단정하지 않음. '직접 구동'이라는 용어는 자료마다 쓰임이 달라 본문·태그에 쓰지 않음.
+- '닮은 점과 다른 점'은 일반 원리로 풀어 쓴 글쓴이 설명(삼성 설명 아님, 본문에 밝힘).
+- 네이버 브랜드커넥터 상품(ESP32 키트)은 관련이 없어 넣지 않음.
+- CES 2027(2027년 1월) 공개 뒤에는 사양·구동 방식을 확인해 고치거나 후속 글.
+
+[이미지 순서] 디자인: 따뜻한 회백 바탕·먹색, 폰 힌지는 파랑, 로봇 손은 주황, 머리에 경첩 아이콘(번호 없음), h3 기호 ▣
+01 타이틀 (1080×1080, ChatGPT 제작, 적용 완료 2026.11.29. 1차분은 안쪽 화면이 경첩으로 끊기고 글자가 아래로 치우쳐 다시 받음)
+02 접히는 모양 (1620×1080, ChatGPT 제작) — 뾰족하게 꺾기와 물방울 접힘의 차이
+03 관절 각도와 손끝 위치 차이 (1620×1080, ChatGPT 제작) — 1도 차이가 손끝에서 몇 mm가 되는지
+04 모터를 어디에 둘까 (1620×1080, ChatGPT 제작) — 손 안과 아래팔
+05 폰 힌지와 로봇 관절 (1500×1100) — 누가 움직이는지
+06 함께 보면 좋은 글 배너 (1600×200)
+-->
+<p style="font-size:24px;font-weight:bold;line-height:1.5;margin:0 0 18px;">폴더블폰 힌지 기술이 로봇 손에? 닮은 점과 다른 점</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">폰을 접는 경첩과 물건을 집는 로봇 손. 얼핏 보면 상관없어 보이는 둘이 한 문장에 묶였습니다.</p>
+<p style="font-size:16px;color:#e60000;font-weight:bold;">[[ 이미지: 타이틀 (01-타이틀.png) ]]</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">2026년 11월 보도에 따르면 삼성전자는 2027년 1월 CES 2027에서 자체 개발한 휴머노이드를 처음 공개합니다. 로봇 손에는 갤럭시 폴더블폰의 힌지를 양산하며 쌓은 <b>초정밀 가공·조립 기술</b>을 적용했다고 합니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">여기서 먼저 구분할 것이 있어요.</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• <b>전해진 말</b>: 힌지를 만들며 익힌 기술을 손에 씁니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• <b>확인되지 않은 말</b>: 폰 힌지를 그대로 손가락 관절에 넣습니다.</p>
+<p>&nbsp;</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">어떤 가공과 조립 방법인지는 알려지지 않았습니다. 그래도 힌지가 무슨 일을 하는지 알면 이 말이 왜 나왔는지 짐작할 수 있습니다.</p>
+<p>&nbsp;</p>
+<hr style="border:none;border-top:1px solid #cfcfcf;margin:8px 0;">
+<h2 style="font-size:24px;margin:40px 0 12px;">폴더블폰 힌지는 무슨 일을 할까?</h2>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">힌지는 경첩입니다. 문짝의 경첩은 한 축을 중심으로 돌면 끝입니다. 폴더블폰은 사정이 다릅니다. 접히는 자리 위에 <b>휘어지는 화면</b>이 붙어 있기 때문입니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">화면을 날카롭게 꺾으면 한 곳에 힘이 몰립니다. 그래서 접었을 때 화면이 본체 안쪽에서 둥글게 휘도록 공간을 내주는 방식이 쓰입니다. 단면이 물방울을 닮아 흔히 <b>물방울 힌지</b>라고 부릅니다.</p>
+<p style="font-size:16px;color:#e60000;font-weight:bold;">[[ 이미지: 접히는 모양 비교 (02-접히는-모양.png) ]]</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">펼쳤을 때는 반대로 화면을 평평하게 받쳐야 합니다. 닫고 펴는 일을 수없이 되풀이하면서 두께와 무게까지 줄여야 하죠.</p>
+<p>&nbsp;</p>
+<h3 style="font-size:18px;margin:24px 0 8px;">▣ 얇게 만들면서 버티기</h3>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">삼성전자는 2025년 갤럭시 Z 폴드7을 내놓으며 '아머 플렉스힌지'를 소개했습니다. 외부 충격을 더 고르게 나누도록 설계했다는 설명입니다. 미국 뉴스룸에는 이런 내용이 실렸습니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• 전작 힌지보다 <b>27% 얇고 43% 가볍습니다.</b></p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• 받치는 부분과 도는 부분의 역할을 나눴습니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• 새 합금 부품은 항복 강도가 14% 넘게 높습니다.</p>
+<p>&nbsp;</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">항복 강도는 금속이 힘을 받아 모양이 영영 변하기 시작하는 지점입니다. 이 값이 높을수록 더 큰 힘을 받아도 영영 변형되지 않고 원래 모양으로 돌아올 수 있습니다. 접고 펼 때마다 힘을 받는 작고 얇은 부품에는 중요한 성질이에요.</p>
+<p>&nbsp;</p>
+<hr style="border:none;border-top:1px solid #cfcfcf;margin:8px 0;">
+<h2 style="font-size:24px;margin:40px 0 12px;">관절이 1도 달라지면 손끝은 몇 mm 움직일까?</h2>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">여기부터는 로봇 이야기를 이해하기 위한 간단한 계산입니다. 길이 9cm의 곧게 편 손가락을 가정해 볼게요. 마디 길이는 안쪽부터 4.5cm, 2.5cm, 2cm입니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">맨 안쪽 관절이 헐거워 1도 흔들리면 손끝은 약 <b>1.6mm</b> 움직입니다. 세 관절이 모두 같은 방향으로 1도씩 흔들리면 약 <b>2.7mm</b>가 됩니다. 곧게 편 손가락과 비교한 손끝 위치 차이이며, 표준 카드(두께 약 0.76mm) 세 장 두께보다 큽니다.</p>
+<p style="font-size:16px;color:#e60000;font-weight:bold;">[[ 이미지: 관절 각도와 손끝 위치 차이 계산 (03-손끝-오차.png) ]]</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">작은 나사를 집어 구멍에 넣는 작업이라면 무시하기 어려운 차이입니다. 실제 로봇은 센서와 제어로 위치를 고쳐 잡을 수 있습니다. 그렇지만 부품이 헐겁게 맞물릴수록 고쳐야 할 양이 늘어납니다. 작은 부품을 정확하게 깎고 맞추는 일이 손에서 중요한 까닭입니다.</p>
+<p style="font-size:14px;color:#666666;line-height:1.7;">※ 위 숫자는 설명을 위한 가정입니다. 삼성 로봇을 잰 값이 아닙니다.</p>
+<p>&nbsp;</p>
+<hr style="border:none;border-top:1px solid #cfcfcf;margin:8px 0;">
+<h2 style="font-size:24px;margin:40px 0 12px;">로봇 손은 모터를 어디에 둘까?</h2>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">사람 손만 한 공간에 손가락을 여러 방향으로 움직일 장치를 넣어야 합니다. 설계자가 마주치는 큰 갈림길 하나가 <b>모터의 자리</b>입니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• <b>손 안에 두기</b>: 구조가 단순하고 튼튼하지만 손이 두꺼워지기 쉽습니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• <b>아래팔에 두기</b>: 줄(텐던)로 당겨 손가락을 작게 만들 수 있습니다.</p>
+<p style="font-size:16px;color:#e60000;font-weight:bold;">[[ 이미지: 모터를 두는 두 가지 방식 (04-모터-위치.png) ]]</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">줄 방식은 공짜가 아닙니다. 줄이 마찰을 받고 늘어날 수 있어 팽팽함과 위치를 계속 맞춰야 하는 것으로 알려져 있습니다. 어느 쪽이 늘 낫다기보다 크기, 힘, 정밀도 사이에서 고르는 문제입니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">삼성의 로봇 손은 <b>손가락 관절마다 구동부를 직접 연결</b>해 손안에서 물체를 돌리거나 고쳐 쥘 수 있다고 전해졌습니다. 다만 모터가 정확히 어디에 있는지, 모터와 관절 사이에 감속기 같은 장치가 있는지는 알려지지 않았습니다. 위의 두 방식 가운데 어느 하나로 단정하기는 이릅니다.</p>
+<p>&nbsp;</p>
+<hr style="border:none;border-top:1px solid #cfcfcf;margin:8px 0;">
+<h2 style="font-size:24px;margin:40px 0 12px;">폰 힌지와 로봇 관절, 닮은 점과 다른 점</h2>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">아래 비교는 두 장치의 일반적인 원리를 풀어 본 것입니다. 삼성이 밝힌 설명은 아닙니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">닮은 점은 분명합니다. 둘 다 <b>좁은 공간</b>에 작은 부품을 넣어야 합니다. 그리고 <b>수없이 움직여도</b> 헐거워지거나 부러지지 않아야 합니다. 한두 개를 잘 만드는 것과 대량으로 똑같이 만드는 것은 다른 일이라, 폴더블폰을 양산한 경험이 거론될 만합니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">더 큰 차이는 <b>누가 움직이느냐</b>입니다. 폰 힌지는 사람이 손으로 접고 폅니다. 로봇 관절은 모터가 스스로 움직여야 합니다.</p>
+<p style="font-size:16px;color:#e60000;font-weight:bold;">[[ 이미지: 폰 힌지와 로봇 관절 비교 (05-힌지와-관절.png) ]]</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">로봇에게는 숙제가 더 붙습니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• 지금 관절이 몇 도인지 알아야 합니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• 물건을 놓치거나 으스러뜨리지 않게 힘을 조절해야 합니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• 모터의 무게와 열을 손 안팎에서 감당해야 합니다.</p>
+<p>&nbsp;</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">그래서 힌지를 잘 만든다고 로봇 손이 저절로 완성되지는 않습니다. 가공과 조립은 출발점의 한 조각입니다. 그 위에 구동 장치, 센서, 제어 소프트웨어와 학습이 함께 올라가야 해요.</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">보도에 따르면 삼성은 사람의 움직임을 보고 배우는 방식과 가상 공간에서 반복해 익히는 방식을 함께 씁니다. 춤이나 덤블링보다는 제조 현장의 작업에 무게를 두고, 자사 공장에 먼저 투입한다는 구상입니다.</p>
+<p>&nbsp;</p>
+<hr style="border:none;border-top:1px solid #cfcfcf;margin:8px 0;">
+<h2 style="font-size:24px;margin:40px 0 12px;">1월에는 손가락 끝을 눈여겨보세요</h2>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">로봇의 이름, 사양, 성능은 아직 알려지지 않았습니다. 공개 영상이나 발표를 볼 때는 이런 점을 보면 좋습니다.</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• 손안에서 물체를 돌리고 고쳐 쥐는 시연이 있는지</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• 같은 작업을 몇 번이나 이어서 성공하는지</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• 손의 구동 방식과 들 수 있는 무게를 밝히는지</p>
+<p style="font-size:16px;line-height:1.8;margin:0;">• 공장 투입 시기를 구체적으로 말하는지</p>
+<p>&nbsp;</p>
+<p style="font-size:16px;line-height:1.8;margin:0 0 18px;">멋진 동작 한 번보다 지루한 작업을 오래 실수 없이 해내는 모습이 더 어려운 시험일 수 있습니다.</p>
+<p>&nbsp;</p>
+<p style="font-size:14px;color:#666666;line-height:1.7;">※ 휴머노이드 관련 내용은 2026년 11월 29일 보도 기준입니다. 실제 공개 때 달라질 수 있습니다.</p>
+<p>&nbsp;</p>
+<p style="font-size:16px;color:#e60000;font-weight:bold;">[[ 이미지: 함께 보면 좋은 글 배너 (06-함께-보면-좋은-글.png) ]]</p>
+<p style="font-size:16px;">갤럭시 Z 폴드9 출시일·가격, 어떻게 달라질까? (네이버 코딩가이드 · 컴퓨터·IT · 2026.11.28 작성 · 링크 자리)</p>
+<p style="font-size:16px;">휴머노이드 로봇을 한 대 뜯어 보면, 돈 버는 곳이 보인다 (이코노미가이드 · 산업 | 기술 · 2026.11.17 작성 · 링크 자리)</p>
+<p>&nbsp;</p>
+<p style="font-size:16px;line-height:1.8;">#폴더블힌지 #힌지기술 #폴더블폰힌지 #갤럭시힌지 #아머플렉스힌지 #물방울힌지 #갤럭시Z폴드 #갤럭시Z폴드7 #폴더블폰 #접는폰 #삼성휴머노이드 #휴머노이드 #휴머노이드로봇 #로봇손 #삼성로봇 #CES2027 #삼성CES #로봇관절 #액추에이터 #로봇모터 #텐던구동 #로봇구동방식 #로봇핸드 #정밀가공 #정밀조립 #제조로봇 #AI자율공장 #피지컬AI #로봇기술 #IT상식</p>
