@@ -2,7 +2,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import re,html
 root=Path(__file__).resolve().parent.parent
-folder=root/'문서/네이버-코딩가이드/20261129_겨울-대방어'
+folder=root/'문서/네이버-코딩가이드/20261129_08개/20261129_겨울-대방어'
 imgs=folder/'images'
 (imgs/'04-함께-보면-좋은-글.png').rename(imgs/'05-함께-보면-좋은-글.png')
 fpath='C:/Windows/Fonts/NotoSansKR-VF.ttf'

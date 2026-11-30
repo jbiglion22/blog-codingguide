@@ -1,7 +1,7 @@
 from pathlib import Path
 import re,html
 root=Path(__file__).resolve().parent.parent
-p=root/'문서/네이버-코딩가이드/20261129_올영세일-가격비교/index.html'
+p=root/'문서/네이버-코딩가이드/20261129_08개/20261129_올영세일-가격비교/index.html'
 s=p.read_text(encoding='utf-8')
 section='<p>&nbsp;</p><hr style="border:none;border-top:1px solid #cfcfcf;margin:8px 0;"><h2 style="font-size:24px;margin:40px 0 12px;">기획세트의 증정품도 확인하세요</h2>'
 insert='''<p>&nbsp;</p><hr style="border:none;border-top:1px solid #cfcfcf;margin:8px 0;"><h2 style="font-size:24px;margin:40px 0 12px;">할인율이 높으면 더 저렴할까요?</h2>

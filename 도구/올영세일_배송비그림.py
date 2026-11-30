@@ -2,7 +2,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 import html,re
 root=Path(__file__).resolve().parent.parent
-folder=root/'문서/네이버-코딩가이드/20261129_올영세일-가격비교'; imgs=folder/'images'
+folder=root/'문서/네이버-코딩가이드/20261129_08개/20261129_올영세일-가격비교'; imgs=folder/'images'
 fpath='C:/Windows/Fonts/NotoSansKR-VF.ttf'
 def ft(n,b=False):
  f=ImageFont.truetype(fpath,n);f.set_variation_by_name('Bold' if b else 'Regular');return f

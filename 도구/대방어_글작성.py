@@ -2,7 +2,7 @@ from pathlib import Path
 from PIL import Image
 import html,re
 root=Path(__file__).resolve().parent.parent
-folder=root/'문서/네이버-코딩가이드/20261129_겨울-대방어'
+folder=root/'문서/네이버-코딩가이드/20261129_08개/20261129_겨울-대방어'
 Image.open(r'C:/Users/a/.codex/generated_images/01a223f5-7e08-7d92-9852-fea5b75179f5/exec-3e10a480-c080-4a27-b533-53b6f1a61cc6.png').resize((1080,1080),Image.Resampling.LANCZOS).save(folder/'images/01-타이틀.png')
 title='대방어 제철, 방어와 무엇이 다를까?'
 tags='#대방어 #방어 #대방어제철 #방어제철 #대방어회 #방어회 #대방어차이 #방어대방어 #겨울방어 #겨울제철음식 #겨울제철생선 #제철생선 #제철회 #방어부위 #대방어부위 #방어뱃살 #방어등살 #방어먹는법 #방어포장 #회보관 #회냉장보관 #겨울먹거리 #겨울별미 #수산물 #생선회 #방어크기 #대방어크기 #방어회주문 #제철음식 #해산물'

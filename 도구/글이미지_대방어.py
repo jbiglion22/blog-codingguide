@@ -1,7 +1,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 root=Path(__file__).resolve().parent.parent
-out=root/'문서/네이버-코딩가이드/20261129_겨울-대방어/images'
+out=root/'문서/네이버-코딩가이드/20261129_08개/20261129_겨울-대방어/images'
 out.mkdir(parents=True,exist_ok=True)
 font='C:/Windows/Fonts/NotoSansKR-VF.ttf'
 def f(n,b=False):

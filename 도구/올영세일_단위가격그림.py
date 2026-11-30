@@ -1,7 +1,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 root=Path(__file__).resolve().parent.parent
-p=root/'문서/네이버-코딩가이드/20261129_올영세일-가격비교/images/02-단위가격-비교.png'
+p=root/'문서/네이버-코딩가이드/20261129_08개/20261129_올영세일-가격비교/images/02-단위가격-비교.png'
 im=Image.new('RGB',(1500,1100),'#f7f7f1');d=ImageDraw.Draw(im)
 def ft(n,b=False):
  f=ImageFont.truetype('C:/Windows/Fonts/NotoSansKR-VF.ttf',n);f.set_variation_by_name('Bold' if b else 'Regular');return f
