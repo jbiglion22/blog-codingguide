@@ -26,6 +26,7 @@
 - 한국은행 ECOS 통계 API는 sample 키로 한 번에 10행까지(기간을 나눠 받음). 주가는 네이버 금융 `fchart.stock.naver.com/sise.nhn?symbol=코드&timeframe=day&count=N&requestType=0` 또는 야후 query1 chart API(User-Agent 필요). 미국 연준·Cboe VIX CSV도 받을 수 있다.
 - 한국민족문화대백과사전: `encykorea.aks.ac.kr/Article/Search?query=검색어`를 브라우저로 열어 `p.subject`의 부모 `a.item` href(/Article/E…)로 번호를 찾고, 본문은 curl로 받아 태그를 지운다. 위키백과 본문은 `{lang}.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1`. 위키미디어 썸네일은 정해진 너비만, API를 연달아 부르면 429라 쉬어 가며.
 - 스크립트로 그려지는 누리집(공공와이파이 wififree.kr, 성심당, 홈플러스 공지, 엔비디아 뉴스룸, 라즈베리파이 제품 페이지 등)은 같은 출처에서 fetch → DOMParser로 h·p·dd 글자를 모은다. 현대차 취급설명서(ownersmanual.hyundai.com)는 열고 `document.body.innerText`, 목차 openTocLink 파일을 같은 출처 fetch.
+- 해외 식당 공식 홈페이지(예: apollobagels.com의 /menu·/locations)는 WebFetch로 읽힌다. Toast 주문 페이지·Yelp·Tripadvisor는 403, 구글 지도 리뷰·평점은 자동으로 읽지 못한다(필요하면 사용자에게 브라우저 사용을 묻는다). 연합뉴스(yna.co.kr)는 WebFetch가 거부되고 내장 브라우저로도 요약만 보여, 본문은 사용자에게 붙여넣기를 부탁한다. 삼성 뉴스룸은 WebFetch가 시간 초과되면 내장 브라우저로 열고 `document.body.innerText`.
 - 네이버 블로그 글 목록·발행 주소는 `도구/네이버_발행주소.py`(PostTitleListAsync, JSON에 잘못된 escape가 있어 정규식으로 뽑음). 글 제목만은 `PostView.naver?blogId=codingguide&logNo=번호`의 og:title. 네이버 검색·블로그 본문은 Claude가 읽지 못한다. billboard.com은 TollBit 화면이라 원문은 사용자에게 붙여넣기를 부탁한다.
 - PDF는 이 PC의 Read 도구로 못 연다(pdftoppm 없음) — 임시 가상환경에 pymupdf를 깔아 글자·쪽 그림을 뽑는다(110dpi면 한 쪽이 읽힘). 이 PC의 다른 HOME에는 PyMuPDF·Pillow가 없을 수 있어 scratchpad에 venv를 만든다.
 - 한글이 든 파이썬을 셸 heredoc으로 넘길 때는 `PYTHONUTF8=1`을 붙이고, 긴 스크립트는 파일로 만들어 실행한다. `python -I`는 PYTHONUTF8을 무시한다.
