@@ -7,7 +7,7 @@
 카테고리: 파이썬 코딩
 주제: IT·컴퓨터 (파이썬 코드 실습 글)
 태그: #파이썬 #파이썬기초 #파이썬초보 #파이썬입문 #파이썬업무자동화 #업무자동화 #엑셀자동화 #파이썬엑셀 #파이썬엑셀읽기 #openpyxl #openpyxl설치 #pip #pip설치 #파이썬라이브러리 #파이썬라이브러리설치 #엑셀파일읽기 #엑셀셀읽기 #load_workbook #iter_rows #직장인 #직장인파이썬 #사무자동화 #엑셀업무 #코딩초보 #IDLE #실무파이썬 #파이썬연재 #ModuleNotFoundError #파이썬독학 #엑셀데이터
-글자 수: 본문 공백 제외 2,556자 / 공백 포함 3,108자 (맨 앞 제목·맨 뒤 태그·빨간 글씨 이미지 표시·줄바꿈·맨 아래 링크 자리 줄 두 개 제외, 코드 포함, 2026.12.01)
+글자 수: 본문 공백 제외 2,555자 / 공백 포함 3,110자 (맨 앞 제목·맨 뒤 태그·빨간 글씨 이미지 표시·줄바꿈·맨 아래 링크 자리 줄 두 개 제외, 코드 포함, 2026.12.01)
 본문 글자 크기: 16px. 소제목 h2 24px, h3 18px + 기호 ●(이 글 안에서는 모두 같은 기호). 목록은 <ul> 대신 '• ' 글자 문단.
 연재: 「초보도 업무에서 바로 쓰는 파이썬」 초급 5편(목차·규칙은 저장소 루트 '네이버-코딩가이드-실무파이썬-연재.md'). 이전 편: 초급 4편 「다운로드 폴더 자동 정리」.
 발행 방법: 이 파일을 브라우저로 연 다음 본문을 드래그해 복사 → 네이버 편집기에 붙여넣는다. 코드 블록은 네이버 편집기의 '소스코드' 기능으로 다시 넣는 것을 권장.
@@ -25,11 +25,13 @@
 
 [근거 — 공식 문서와 실행 확인] 2026년 12월 1일
 - 「Installing Python Modules」 https://docs.python.org/3/installing/index.html : 기본 설치 명령은 `python -m pip install SomePackage`, 윈도우에서는 py 런처와 함께 `py -m pip install SomePackage`도 쓸 수 있다.
+- 「Using Python on Windows」 https://docs.python.org/3/using/windows.html : 설치 관리자로 설치한 파이썬에서 python과 py는 같은 '앱 실행 별칭'(Python (default))으로 동작하고, '명령을 찾을 수 없음'이면 둘 다 같은 방법(별칭 켜기)으로 해결. 패키지 설치는 python -m pip 명령을 권장.
 - 「openpyxl tutorial」 https://openpyxl.readthedocs.io/en/stable/tutorial.html : load_workbook으로 파일 열기, Workbook.active, 칸['A1'].value, iter_rows(min_row·max_row·values_only), data_only는 수식 칸에서 수식(기본) 대신 '엑셀이 마지막으로 시트를 읽을 때 저장해 둔 값'을 돌려준다.
 - 코드 확인(윈도우 11·Python 3.14.5, 임시 가상환경에 openpyxl 3.1.5 설치): 설치 출력 마지막 줄 'Successfully installed et-xmlfile-2.0.0 openpyxl-3.1.5'. make_sales.py → 11월_매출.xlsx(시트 '11월', 4줄 + 합계 줄 =SUM(C2:C5)). read_cell.py 출력 '11월 / 가나상사 / 120000 / =SUM(C2:C5)'. read_rows.py 출력 네 줄. .value를 빼면 <Cell '11월'.A2>. data_only=True로 열면 파이썬으로만 만든 이 파일의 C6은 None. B4는 '볼펜'.
 - 오류는 실제로 낸 것: openpyxl 없이 실행 → ModuleNotFoundError: No module named 'openpyxl' / IDLE Shell(>>>)에 설치 명령 입력 → SyntaxError: invalid syntax / 이름 오타 → FileNotFoundError: [Errno 2] No such file or directory / .xls 파일 → InvalidFileException: openpyxl does not support the old .xls file format.
 - wb.active가 '저장할 때 보던 시트'인지 확인: 시트 두 개짜리 파일에서 둘째 시트를 활성으로 저장한 뒤 열면 active가 둘째 시트(실행 확인). pip은 공식 설치판에 기본으로 들어 있다(「Installing Python Modules」 Key terms).
 - [재귀 검수 2026.12.01] ① 본문 코드 세 개를 HTML에서 그대로 꺼내 새 폴더에서 다시 실행 → 출력이 본문·그림과 같음 ② 그림 02~06의 코드·출력·오류 문구를 실행 결과와 대조(05는 코드를 고친 뒤 다시 그림) ③ 표현·형식: 맨 앞 제목·맨 뒤 회색 태그 30개·주제 줄 확인, 35자 넘는 코드 줄 두 곳(load_workbook 줄, iter_rows 줄)을 나누고 'path'·괄호 줄 나눔 설명 추가, wb.active 설명은 실행으로 확인 ④ 고친 뒤 다시 처음부터 확인 — 새 문제 없음. 고치지 않은 것: 엑셀에서 저장한 파일의 data_only 결과는 이 PC에 엑셀이 없어 공식 문서 설명으로만 씀.
+- [재귀 검수 2 — 2026.12.01, 사용자 요청] ① 원문 대조: 「Using Python on Windows」를 다시 읽어 보니 python과 py는 같은 별칭(Python (default))이라 'python을 못 찾으면 py로'는 해결책이 되지 않음 → 본문 안내를 '0편의 앱 실행 별칭 관리 확인'으로 바꾸고, '두 번째 방법은 공식 문서가 윈도우용으로 안내하는 명령' 문장은 '공식 문서도 윈도우에서 python -m pip 방식을 권한다'로 고침(원문 문구 확인). data_only 설명은 원문('수식 대신 엑셀이 저장해 둔 값')에 더 가깝게 다듬음. ② 그림 03 노란 상자의 py 명령을 같은 내용으로 다시 그림. 02·04~07은 본문·실행 결과와 같음. 03의 설치 출력 'Installing collected packages: et-xmlfile, openpyxl'은 한 줄 출력을 두 줄로 나눠 그린 것. ③ 맨 앞 제목·맨 뒤 회색 태그 30개(메모와 같음)·주제 줄·코드 35자 이하 확인. ④ 고친 뒤 처음부터 다시 확인 — 새 문제 없음.
 - [일반 지식·확인 못 한 것] 회사 PC의 설치 제한, 엑셀로 파일을 열어 둔 채 읽을 때의 동작(확인하지 못해 쓰지 않음), 엑셀에서 저장한 파일을 data_only=True로 읽은 결과(이 PC에 엑셀이 없어 공식 문서 설명으로만 씀).
 -->
 
@@ -76,11 +78,11 @@
 <h3 style="font-size:18px;margin:24px 0 8px;">● 이럴 땐 이렇게</h3>
 
 <p style="font-size:16px;">• IDLE 창(&gt;&gt;&gt;)이 아니라 <b>터미널</b>에 입력합니다.</p>
-<p style="font-size:16px;">• python을 못 찾는다고 나오면 <code>py -m pip install openpyxl</code>로 해 보세요.</p>
+<p style="font-size:16px;">• python을 못 찾는다고 나오면 0편의 '앱 실행 별칭 관리'를 확인하세요.</p>
 <p style="font-size:16px;">• 회사 PC는 설치가 막혀 있을 수 있어요. IT 담당자에게 먼저 물어보세요.</p>
 
 <p>&nbsp;</p>
-<p style="font-size:16px;">두 번째 방법은 파이썬 공식 문서가 윈도우용으로 안내하는 명령입니다. 한 번 설치하면 다음 편부터는 다시 할 필요가 없어요.</p>
+<p style="font-size:16px;">파이썬 공식 문서도 윈도우에서는 이 <code>python -m pip</code> 방식을 권합니다. 한 번 설치하면 다음 편부터는 다시 할 필요가 없어요.</p>
 
 <p>&nbsp;</p>
 <hr style="border:none;border-top:1px solid #cfcfcf;margin:8px 0;">
@@ -152,7 +154,7 @@ print(ws["C6"].value)</code></pre>
 
 <p style="font-size:16px;">C6에는 수식을 넣었습니다. 그래서 계산 결과가 아니라 <b>수식 글자</b>가 그대로 나와요.</p>
 
-<p style="font-size:16px;">공식 문서에는 <code>load_workbook(..., data_only=True)</code>로 열면 엑셀이 마지막으로 저장해 둔 값이 나온다고 되어 있습니다. 다만 파이썬으로만 만든 이 연습 파일은 저장된 값이 없어 <code>None</code>이 나와요.</p>
+<p style="font-size:16px;">공식 문서에는 <code>load_workbook(..., data_only=True)</code>로 열면 수식 대신 엑셀이 계산해 파일에 담아 둔 값이 나온다고 되어 있습니다. 다만 파이썬으로만 만든 이 연습 파일은 저장된 값이 없어 <code>None</code>이 나와요.</p>
 
 <p style="font-size:16px;">합계는 6편에서 파이썬으로 직접 더해 봅니다.</p>
 
