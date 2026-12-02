@@ -24,6 +24,7 @@
 - 보도자료 첨부: 금감원(fss.or.kr 보도자료 목록)·식약처(mfds.go.kr 제개정고시)·코레일 약관 PDF는 curl(User-Agent Mozilla/5.0)로 받아 pymupdf로 글자 추출(콘솔 cp949 오류가 나면 파일로 저장). 과기정통부(msit.go.kr)는 'MD 다운로드'를 fetch. 교육부·기상청 hwpx는 zip 안 Contents/section*.xml의 hp:t를 이어 읽음(기상청은 NeoboardProcess 다운로드 주소). 서울시 hwp(구 형식)는 olefile로 BodyText를 zlib raw로 풀어 레코드 태그 67. 국토부·고용노동부는 문서뷰어 iframe 글자, 국토부 검색은 `lst.jsp?…&search=검색어`. 정책브리핑은 문서뷰어 iframe.
 - 대교협 시행계획·기본사항 PDF는 kcue.or.kr에서 받는다. '대학별 모집인원' 표는 대학·캠퍼스 줄마다 '앞 숫자 합 = 합계'가 되는 값을 찾아 읽는다(줄의 마지막 숫자를 그대로 쓰면 틀림). 어디가(adiga.kr) 공지·점수산출은 내장 브라우저로, 대입제도 탭은 스크립트라 WebFetch로 안 됨. 대학 입학처 첨부 주소는 바뀔 수 있어 공지 글에서 현재 링크를 다시 찾는다(경희대 첫 화면은 브라우저 fetch).
 - 한국은행 ECOS 통계 API는 sample 키로 한 번에 10행까지(기간을 나눠 받음). 주가는 네이버 금융 `fchart.stock.naver.com/sise.nhn?symbol=코드&timeframe=day&count=N&requestType=0` 또는 야후 query1 chart API(User-Agent 필요). 미국 연준·Cboe VIX CSV도 받을 수 있다.
+- 대학 정시 모집요강의 장학 쪽: 경북대·전남대 PDF는 글자가 그림이라 pymupdf로 쪽 그림(110dpi)을 떠서 읽는다. 전북·강원·제주처럼 입학처가 스크립트면 진학사 원서 CDN(cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2026/대학이름/…_정시모집요강.pdf) 사본이 받힌다. 부산대 Premier 같은 장학은 요강에 없고 학생지원시스템(onestop.pusan.ac.kr) 장학 표에 있다.
 - 한국민족문화대백과사전: `encykorea.aks.ac.kr/Article/Search?query=검색어`를 브라우저로 열어 `p.subject`의 부모 `a.item` href(/Article/E…)로 번호를 찾고, 본문은 curl로 받아 태그를 지운다. 위키백과 본문은 `{lang}.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1`. 위키미디어 썸네일은 정해진 너비만, API를 연달아 부르면 429라 쉬어 가며.
 - 스크립트로 그려지는 누리집(공공와이파이 wififree.kr, 성심당, 홈플러스 공지, 엔비디아 뉴스룸, 라즈베리파이 제품 페이지 등)은 같은 출처에서 fetch → DOMParser로 h·p·dd 글자를 모은다. 현대차 취급설명서(ownersmanual.hyundai.com)는 열고 `document.body.innerText`, 목차 openTocLink 파일을 같은 출처 fetch.
 - 해외 식당 공식 홈페이지(예: apollobagels.com의 /menu·/locations)는 WebFetch로 읽힌다. Toast 주문 페이지·Yelp·Tripadvisor는 403, 구글 지도 리뷰·평점은 자동으로 읽지 못한다(필요하면 사용자에게 브라우저 사용을 묻는다). 연합뉴스(yna.co.kr)는 WebFetch가 거부되고 내장 브라우저로도 요약만 보여, 본문은 사용자에게 붙여넣기를 부탁한다. 삼성 뉴스룸은 WebFetch가 시간 초과되면 내장 브라우저로 열고 `document.body.innerText`.
@@ -77,6 +78,7 @@
 - 버핏 10년 내기·S&P500(12.02, 이미지 완료): 「워런 버핏 투자철학 5가지」가 발행되면 이 글의 '링크 자리' 채우기.
 - 서강대 수시 추가합격(12.02): 이미지 9장 완료. 12.18~24 사이 발행 권장.
 - 부산대 2027 입시(12.02): 발행 전 정시 최종 모집 인원(이월 반영) 확인.
+- 지거국 정시 장학금(12.02): 타이틀(01) ChatGPT 요청 중. 1.7 국가장학금 1차 마감 전 발행. 발행 전 경북대 KNU+ 선발 기준 공지·경상국립대 2027 장학표, 부산대 입시 글 발행 주소('링크 자리') 확인.
 - 보스턴 차우더(퀸시 마켓, 12.02): 이미지 완료. 발행 전 공식 메뉴·영업시간·구글 지도·옐프 평점 다시 확인.
 - 대학별 추가합격 다음 후보: 서울대(차수별 충원)·동국대·홍익대.
 - 네오인포가이드 애드센스 준비(12.02~): 체크리스트는 `글작성지침-네오인포가이드.md`. 어울리는 주제면 무엇이든 새로 쓰는 방식(네이버 글에서 고를 필요 없음). 사용자가 물으면 남은 일·글 수·신청 시점을 다시 안내. 승인되면 그 파일의 '애드센스 준비'를 지우고 이 줄도 지움.
